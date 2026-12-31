@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Daily Tasks</title>
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-800">
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-12">
+    <!-- Header -->
+    <header class="mb-8">
+      <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600">
+        Stay organized
+      </p>
+      <h1 class="mt-2 text-3xl font-bold sm:text-4xl">My Daily Tasks</h1>
+      <p class="mt-2 text-slate-500">Plan your day, one task at a time.</p>
+    </header>
+
+    <!-- Add task form -->
+    <section class="rounded-2xl bg-white p-5 shadow-sm sm:p-6">
+      <h2 class="mb-4 text-lg font-semibold">Add a new task</h2>
+
+      <form class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="sm:col-span-2 lg:col-span-2">
+          <label for="task-title" class="mb-1 block text-sm font-medium">
+            Task title
+          </label>
+          <input
+            id="task-title"
+            type="text"
+            placeholder="e.g. Finish project report"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          />
+        </div>
+
+        <div>
+          <label for="due-date" class="mb-1 block text-sm font-medium">
+            Due date
+          </label>
+          <input
+            id="due-date"
+            type="date"
+            class="w-full rounded-lg border border-slate-300 px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          />
+        </div>
+
+        <div>
+          <label for="priority" class="mb-1 block text-sm font-medium">
+            Priority
+          </label>
+          <select
+            id="priority"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          >
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+
+        <div class="flex items-end">
+          <button
+            type="button"
+            class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white transition hover:bg-indigo-700"
+          >
+            + Add Task
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filters -->
+    <section class="mt-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-xl font-bold">Your tasks</h2>
+
+        <nav class="flex gap-2" aria-label="Task filters">
+          <button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white">
+            All
+          </button>
+          <button class="rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200">
+            Active
+          </button>
+          <button class="rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200">
+            Completed
+          </button>
+        </nav>
+      </div>
+
+      <!-- Task list -->
+      <div class="mt-4 space-y-3">
+
+        <!-- Task 1 -->
+        <article class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+          <input type="checkbox" aria-label="Complete Buy groceries" class="h-5 w-5 accent-indigo-600" />
+          <div class="min-w-0 flex-1">
+            <h3 class="font-semibold">Buy groceries</h3>
+            <p class="mt-1 text-sm text-slate-500">Due: 2026-12-31</p>
+          </div>
+          <span class="w-fit rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">High</span>
+          <div class="flex gap-2">
+            <button class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+            <button class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50">Delete</button>
+          </div>
+        </article>
+
+        <!-- Task 2 -->
+        <article class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+          <input type="checkbox" aria-label="Complete Read 20 pages" class="h-5 w-5 accent-indigo-600" />
+          <div class="min-w-0 flex-1">
+            <h3 class="font-semibold">Read 20 pages</h3>
+            <p class="mt-1 text-sm text-slate-500">Due: 2027-01-01</p>
+          </div>
+          <span class="w-fit rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">Low</span>
+          <div class="flex gap-2">
+            <button class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+            <button class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50">Delete</button>
+          </div>
+        </article>
+
+        <!-- Task 3: completed -->
+        <article class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+          <input type="checkbox" checked aria-label="Complete Morning workout" class="h-5 w-5 accent-indigo-600" />
+          <div class="min-w-0 flex-1">
+            <h3 class="font-semibold text-slate-400 line-through">Morning workout</h3>
+            <p class="mt-1 text-sm text-slate-400">Due: 2027-01-02</p>
+          </div>
+          <span class="w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">Medium</span>
+          <div class="flex gap-2">
+            <button class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+            <button class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50">Delete</button>
+          </div>
+        </article>
+
+        <!-- Task 4 -->
+        <article class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+          <input type="checkbox" aria-label="Complete Reply to emails" class="h-5 w-5 accent-indigo-600" />
+          <div class="min-w-0 flex-1">
+            <h3 class="font-semibold">Reply to emails</h3>
+            <p class="mt-1 text-sm text-slate-500">Due: 2027-01-03</p>
+          </div>
+          <span class="w-fit rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">Medium</span>
+          <div class="flex gap-2">
+            <button class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+            <button class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50">Delete</button>
+          </div>
+        </article>
+
+        <!-- Task 5 -->
+        <article class="flex flex-col gap-4 rounded-xl bg-white p-4 shadow-sm sm:flex-row sm:items-center">
+          <input type="checkbox" aria-label="Complete Water the plants" class="h-5 w-5 accent-indigo-600" />
+          <div class="min-w-0 flex-1">
+            <h3 class="font-semibold">Water the plants</h3>
+            <p class="mt-1 text-sm text-slate-500">Due: 2027-01-04</p>
+          </div>
+          <span class="w-fit rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">Low</span>
+          <div class="flex gap-2">
+            <button class="rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+            <button class="rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50">Delete</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+<script>
+  const form = document.querySelector("form");
+  const titleInput = document.querySelector("#task-title");
+  const dateInput = document.querySelector("#due-date");
+  const priorityInput = document.querySelector("#priority");
+  const taskList = document.querySelector(".mt-4.space-y-3");
+  const filterButtons = document.querySelectorAll('nav[aria-label="Task filters"] button');
+
+  let currentFilter = "All";
+  let editingTask = null;
+
+  function renderTask(title, dueDate, priority, completed = false) {
+    const colors = {
+      High: "bg-red-100 text-red-700",
+      Medium: "bg-amber-100 text-amber-700",
+      Low: "bg-green-100 text-green-700"
+    };
+
+    const article = document.createElement("article");
+    article.className =
+      "flex flex-col gap-4 rounded-xl bg-white p-4 shadow-sm sm:flex-row sm:items-center";
+
+    article.innerHTML = `
+      <input type="checkbox" aria-label="Complete task" class="h-5 w-5 accent-indigo-600" ${completed ? "checked" : ""} />
+      <div class="min-w-0 flex-1">
+        <h3 class="font-semibold"></h3>
+        <p class="mt-1 text-sm text-slate-500"></p>
+      </div>
+      <span class="w-fit rounded-full px-3 py-1 text-xs font-semibold ${colors[priority]}">${priority}</span>
+      <div class="flex gap-2">
+        <button type="button" class="edit rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-50">Edit</button>
+        <button type="button" class="delete rounded-lg border border-red-200 px-3 py-2 text-sm text-red-600 hover:bg-red-50">Delete</button>
+      </div>
+    `;
+
+    article.querySelector("h3").textContent = title;
+    article.querySelector("p").textContent = `Due: ${dueDate || "No date"}`;
+    taskList.appendChild(article);
+    updateTask(article);
+    applyFilter();
+  }
+
+  function updateTask(article) {
+    const checkbox = article.querySelector('input[type="checkbox"]');
+    const heading = article.querySelector("h3");
+    heading.classList.toggle("line-through", checkbox.checked);
+    heading.classList.toggle("text-slate-400", checkbox.checked);
+    article.dataset.completed = checkbox.checked;
+  }
+
+  function applyFilter() {
+    taskList.querySelectorAll("article").forEach(task => {
+      const completed = task.querySelector('input[type="checkbox"]').checked;
+      task.hidden =
+        currentFilter === "Active" ? completed :
+        currentFilter === "Completed" ? !completed : false;
+    });
+  }
+
+  form.addEventListener("submit", event => event.preventDefault());
+
+  document.querySelector('form button[type="button"]').addEventListener("click", () => {
+    const title = titleInput.value.trim();
+    if (!title) {
+      titleInput.focus();
+      return;
+    }
+
+    if (editingTask) {
+      editingTask.querySelector("h3").textContent = title;
+      editingTask.querySelector("p").textContent =
+        `Due: ${dateInput.value || "No date"}`;
+      editingTask.querySelector("span").textContent = priorityInput.value;
+      editingTask = null;
+      document.querySelector('form button[type="button"]').textContent = "+ Add Task";
+    } else {
+      renderTask(title, dateInput.value, priorityInput.value);
+    }
+
+    form.reset();
+  });
+
+  taskList.addEventListener("click", event => {
+    const task = event.target.closest("article");
+    if (!task) return;
+
+    if (event.target.classList.contains("delete")) {
+      task.remove();
+    } else if (event.target.classList.contains("edit")) {
+      editingTask = task;
+      titleInput.value = task.querySelector("h3").textContent;
+      dateInput.value = task.querySelector("p").textContent.replace("Due: ", "");
+      priorityInput.value = task.querySelector("span").textContent;
+      document.querySelector('form button[type="button"]').textContent = "Save Task";
+      titleInput.focus();
+    } else if (event.target.matches('input[type="checkbox"]')) {
+      updateTask(task);
+      applyFilter();
+    }
+  });
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      currentFilter = button.textContent.trim();
+      filterButtons.forEach(item => {
+        item.className =
+          "rounded-lg bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200";
+      });
+      button.className =
+        "rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white";
+      applyFilter();
+    });
+  });
+</script>
