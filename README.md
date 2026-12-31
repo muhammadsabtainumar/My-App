@@ -22,5 +22,5 @@ developed using HTML, CSS and JavaScript.
 - GitHub
 
 ## Author
-Student
+Muhammadsabtainumar
 
